@@ -1,0 +1,91 @@
+* { box-sizing: border-box; }
+:root {
+  --creme: #fff5f1; --rosa: #e9a9b9; --vinho: #6f344e;
+  --noite: #100d20; --dourado: #e9d1a4;
+}
+html, body { margin: 0; min-height: 100%; }
+body { font-family: "DM Sans", sans-serif; background: var(--noite); color: var(--creme); }
+button { font: inherit; }
+.pagina { min-height: 100svh; width: 100%; position: relative; overflow: hidden; display: none; }
+.pagina.ativa { display: flex; }
+.pagina-inicial {
+  align-items: center; justify-content: center; padding: 38px 20px;
+  background:
+    radial-gradient(ellipse at 18% 18%, rgba(177,105,135,.23), transparent 36%),
+    radial-gradient(ellipse at 85% 82%, rgba(111,70,125,.25), transparent 38%),
+    linear-gradient(145deg, #211529, #120f20 58%, #241426);
+}
+.pagina-inicial::before, .pagina-inicial::after {
+  content: "✧"; position: absolute; color: rgba(255,226,218,.5); font-size: 25px;
+}
+.pagina-inicial::before { top: 16%; left: 12%; }
+.pagina-inicial::after { bottom: 15%; right: 13%; font-size: 18px; }
+.brilho { position: absolute; width: 240px; height: 240px; border-radius: 50%; filter: blur(75px); opacity: .28; pointer-events: none; }
+.brilho-um { background: #d47d9c; top: 5%; right: 5%; }
+.brilho-dois { background: #8d6eaf; bottom: 4%; left: 4%; }
+.cartao {
+  width: min(100%, 560px); position: relative; z-index: 1; text-align: center;
+  padding: clamp(34px, 7vw, 62px) clamp(24px, 7vw, 66px);
+  border: 1px solid rgba(255,225,220,.22); border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255,245,241,.105), rgba(255,245,241,.035));
+  box-shadow: 0 24px 90px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.08);
+  backdrop-filter: blur(12px);
+}
+.pequeno, .frase-superior { letter-spacing: .23em; font-size: 10px; color: #e8c7ce; }
+.coroa { color: #e7a7b8; font-size: 38px; margin: 22px 0 10px; text-shadow: 0 0 22px #d87d9d; }
+h1 { font: 500 clamp(42px, 8vw, 64px)/.98 "Cormorant Garamond", serif; margin: 0; color: #fff5f1; }
+h1 em { color: #edb7c5; font-weight: 600; }
+.linha { width: 58px; height: 1px; background: #d8a5b4; margin: 25px auto; opacity: .8; }
+.mensagem { font: 500 21px/1.45 "Cormorant Garamond", serif; color: #fff0eb; margin: 0 auto 12px; max-width: 390px; }
+.submensagem { color: #d5c1c8; font-size: 13px; line-height: 1.7; margin: 0 auto 29px; max-width: 360px; }
+.botao {
+  border: 0; border-radius: 40px; padding: 15px 23px; color: #49273a; cursor: pointer;
+  background: linear-gradient(110deg, #f3cbd0, #e9b2bf 55%, #e6c9ae);
+  box-shadow: 0 9px 28px rgba(218,145,168,.22); transition: transform .2s, box-shadow .2s;
+  display: inline-flex; align-items: center; gap: 20px; font-size: 13px; font-weight: 600;
+}
+.botao:hover { transform: translateY(-3px); box-shadow: 0 13px 32px rgba(218,145,168,.34); }
+.botao span:last-child { font-size: 19px; }
+.assinatura { display: block; color: #bca9b2; font: italic 15px "Cormorant Garamond", serif; margin-top: 25px; }
+.decoracao { position: absolute; color: rgba(237,183,197,.55); letter-spacing: 12px; }
+.decoracao-topo { top: 7%; font-size: 17px; }
+.decoracao-baixo { bottom: 6%; font-size: 14px; }
+
+/* Segunda página: céu estrelado e galáxia */
+.pagina-galaxia { background: radial-gradient(ellipse at center, #25143c 0%, #100d20 58%, #080914 100%); align-items: center; justify-content: center; }
+#ceu { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nebulosa { position: absolute; width: 55vw; height: 55vw; max-width: 620px; max-height: 620px; border-radius: 50%; filter: blur(75px); opacity: .16; pointer-events: none; }
+.nebulosa-um { background: #b65b9b; top: -30%; left: -18%; }
+.nebulosa-dois { background: #6a6ac0; bottom: -36%; right: -15%; }
+.galaxia-conteudo { z-index: 1; position: relative; width: 100%; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 35px 18px; }
+.frase-superior { margin: 0 0 24px; color: #e6c5d9; }
+.orbita { position: absolute; width: min(72vw, 490px); height: min(72vw, 490px); border: 1px solid rgba(236,190,222,.17); border-radius: 50%; transform: rotate(-24deg) scaleY(.55); pointer-events: none; }
+.orbita-dois { width: min(88vw, 590px); height: min(88vw, 590px); transform: rotate(28deg) scaleY(.45); border-color: rgba(176,157,233,.13); }
+.coracao-central {
+  width: clamp(190px, 43vw, 270px); aspect-ratio: 1; position: relative; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px; isolation: isolate; margin: 12px 0 26px;
+  filter: drop-shadow(0 0 28px rgba(235,105,157,.32));
+}
+.coracao-central::before {
+  content: ""; position: absolute; z-index: -1; inset: 8%; background: linear-gradient(145deg, #e99ab9, #a94c83 58%, #633b83);
+  transform: rotate(-45deg); border-radius: 18% 0 18% 0; box-shadow: inset 8px 8px 25px rgba(255,255,255,.22), inset -12px -12px 30px rgba(50,13,55,.3);
+}
+.coracao-central::after {
+  content: ""; position: absolute; z-index: -1; inset: 8%; background: linear-gradient(145deg, #e99ab9, #a94c83 58%, #633b83);
+  border-radius: 50%; box-shadow: inset 8px 8px 25px rgba(255,255,255,.15);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.coracao-central span { font-size: clamp(12px, 2.5vw, 16px); letter-spacing: .12em; color: #fff6f4; font-weight: 600; }
+.coracao-central strong { font: 600 clamp(32px, 7vw, 49px)/1 "Cormorant Garamond", serif; letter-spacing: .08em; color: white; }
+.coracao-central i { font-style: normal; color: #ffe0e8; font-size: 23px; margin-top: 2px; }
+.dedicatoria { color: #e8dce9; font: 500 19px/1.5 "Cormorant Garamond", serif; margin: 0 0 8px; }
+.nome-final { color: #e8b6ca; font-size: 13px; letter-spacing: .04em; margin: 7px 0 22px; }
+.botao-voltar { border: 1px solid rgba(242,209,225,.35); background: rgba(255,255,255,.06); color: #ead9e4; border-radius: 30px; padding: 10px 17px; font-size: 11px; cursor: pointer; }
+.botao-voltar:hover { background: rgba(255,255,255,.13); }
+@media (max-width: 480px) {
+  .cartao { border-radius: 23px; }
+  .pequeno { font-size: 9px; }
+  .dedicatoria { font-size: 17px; max-width: 330px; }
+  .desktop { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
